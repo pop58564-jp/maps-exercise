@@ -22,8 +22,8 @@
 
     function initMap() {
       map = new google.maps.Map(document.getElementById("map"), {
-        center: {lat:38.2550, lng:140.8720},
-        zoom:15, mapId:"DEMO_MAP_ID"
+        center: {lat:36.9, lng:140.3},
+zoom:6, mapId:"DEMO_MAP_ID"
       });
       marker = new google.maps.marker.AdvancedMarkerElement({
         map: map,
@@ -31,13 +31,42 @@
         title: "指定地点"
       });
 
-    const path = [
-  {lat:38.2606, lng:140.8824},
-  {lat:38.2580, lng:140.8760},
-  {lat:38.2550, lng:140.8700},
-  {lat:38.2520, lng:140.8650},
-  {lat:38.2480, lng:140.8600}
+   const path = [
+  // 仙台駅（出発）
+  {lat:38.2601, lng:140.8822},
+
+  // 福島駅
+  {lat:37.7540, lng:140.4610},
+
+  // 郡山駅
+  {lat:37.3980, lng:140.3880},
+
+  // 宇都宮駅
+  {lat:36.5590, lng:139.8980},
+
+  // 大宮駅
+  {lat:35.9060, lng:139.6240},
+
+  // 東京駅
+  {lat:35.6812, lng:139.7671},
+
+  // 東京タワー（到着）
+  {lat:35.6586, lng:139.7454}
 ];
+
+// 出発地点のマーカー
+new google.maps.marker.AdvancedMarkerElement({
+  map: map,
+  position: path[0],
+  title: "出発地点：仙台駅"
+});
+
+// 到着地点のマーカー
+new google.maps.marker.AdvancedMarkerElement({
+  map: map,
+  position: path[path.length - 1],
+  title: "到着地点：東京タワー"
+});
       new google.maps.Polyline({
         map: map, path: path,
         strokeColor: "#FF00FF", strokeWeight: 5
