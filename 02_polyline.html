@@ -22,7 +22,7 @@
 
     function initMap() {
       map = new google.maps.Map(document.getElementById("map"), {
-        center: {lat:38.348484, lng:140.839695},
+        center: {lat:38.2550, lng:140.8720},
         zoom:15, mapId:"DEMO_MAP_ID"
       });
       marker = new google.maps.marker.AdvancedMarkerElement({
@@ -31,14 +31,13 @@
         title: "指定地点"
       });
 
-      const path = [
+    const path = [
   {lat:38.2606, lng:140.8824},
   {lat:38.2580, lng:140.8760},
   {lat:38.2550, lng:140.8700},
   {lat:38.2520, lng:140.8650},
   {lat:38.2480, lng:140.8600}
-];:38.3342597, lng:140.8532995}
-      ];
+];
       new google.maps.Polyline({
         map: map, path: path,
         strokeColor: "#FF00FF", strokeWeight: 5
