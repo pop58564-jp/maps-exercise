@@ -23,16 +23,25 @@
     let map, marker;
 
     function initMap() {
-      map = new google.maps.Map(document.getElementById("map"), {
-        center: {lat:38.348484, lng:140.839695},
-        zoom:15, mapId:"DEMO_MAP_ID"
-      });
-      marker = new google.maps.marker.AdvancedMarkerElement({
-        map: map,
-        position: {lat:38.348484, lng:140.839695},
-        title: "指定地点"
-      });
-    }
+  map = new google.maps.Map(document.getElementById("map"), {
+    center: {lat:38.348484, lng:140.839695},
+    zoom: 15,
+    mapId: "DEMO_MAP_ID"
+  });
+
+  // 人型マーカー
+  const pin = document.createElement("div");
+  pin.textContent = "🚶";
+  pin.style.fontSize = "40px";
+  pin.style.cursor = "pointer";
+
+  marker = new google.maps.marker.AdvancedMarkerElement({
+    map: map,
+    position: {lat:38.348484, lng:140.839695},
+    title: "現在位置",
+    content: pin
+  });
+}
     function showError(e) {
       document.getElementById("out").textContent = "位置取得エラー：" + e.message;
     }
